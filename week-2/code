@@ -1,0 +1,16 @@
+//assert.ts
+//Module for testing functions
+/**
+ * Test the results of a function to look for ilent bugs
+ * @param result is the function output.
+ * @param expected the expected result.
+ */
+function assertEqual(result , expected) {
+    if(result === expected){
+        console.log(`Passed`);
+
+        else {
+            console.log(`Function not working`);
+        }
+    }
+}

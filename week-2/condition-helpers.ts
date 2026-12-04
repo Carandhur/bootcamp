@@ -1,6 +1,12 @@
 // Condition helpers.ts
-//0-49 Poor . 50-79 Fair . 80-100 Good . Else Invalid
+
 type Grade = "Good" | "Fair" | "Poor" | "Invalid";
+
+/**
+ * Gives a score of building element condition
+ * @param score
+ * @returns
+ */
 function gradeCondition(score: number): Grade {
   if (!Number.isFinite(score)) {
     return "Invalid";
