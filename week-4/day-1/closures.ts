@@ -1,35 +1,3 @@
-/* A1: scope
-const building = "Tour A";
-function showBuilding() {
-  const floor = 3;
-  console.log(building, floor);
-}
-
-showBuilding();
-console.log(floor); //error. floor inside function
-
-// A2: same name, two scopes
-const score = 9;
-function check() {
-  const score = 2;
-  return score;
-}
-console.log(check(), score); //2 9. 
-
-// A3: independent memories
-function makeInspectionCounter() {
-  let count = 0;
-  return () => {
-    count = count + 1;
-    return count;
-  };
-}
-const roofCounter = makeInspectionCounter(); // 1
-const facadeCounter = makeInspectionCounter(); // 1
-roofCounter(); //2
-roofCounter(); //3
-console.log(roofCounter(), facadeCounter()); //3 1
-*/
 interface BuildingElement {
   id: number;
   category: string;
@@ -115,3 +83,36 @@ console.log(overDue(2019)); //true
 Line 1 gives both values at once, line 2 gives them one after the other; line 3 uses a checker that 
 already holds the 5, so only needs the year!!!
 */
+type Rule = (value: number) => boolean;
+
+function makeValidator(rule: Rule, message: string): (value: number) => string {
+  return (value) => {
+    if (rule(value)) {
+      return "OK";
+    } else {
+      return message;
+    }
+  };
+}
+const validateScore = makeValidator(
+  (value) => value >= 0 && value <= 10,
+  "Score must be between 0 and 10",
+);
+const validateYear = makeValidator(
+  (value) => value <= 2026,
+  "Inspection cannot be in the future",
+);
+
+console.log(validateScore(7)); //"OK"
+console.log(validateScore(12)); //Score must be between 0 and 10
+console.log(validateScore(-1)); //Score must be between 0 and 10
+console.log(validateYear(2019)); //"OK"
+console.log(validateYear(2031)); //Inspection cannot be in the future
+
+console.log(validateScore(0)); //"OK"
+
+console.log(validateYear(2026)); //"OK"
+
+//The rule and message are in the closure.
+//ValidateScore was created inside makeValidator, so it keeps access to
+//makeValidator's variables even after makeValidator has finished.
