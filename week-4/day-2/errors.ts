@@ -75,7 +75,9 @@ try {
   } else {
     throw err;
   }
+  console.log(ValidationError.message);
 }
+/*
 interface Rejection {
   elementId: number;
   field: string;
@@ -109,4 +111,5 @@ function validateBatch(records: InspectionInput[]): BatchResult {
   return { valid, rejected };
 }
 console.log(validateBatch(inputs)); // valid → ids 1,6
-//rejected → id 2 (nad score), id 3 (bad id), id 4 (bad category ?), id 5 (bad year)
+//rejected → id 2 (bad score), id 3 (bad id), id 4 (bad category ), id 5 (bad year)
+*/

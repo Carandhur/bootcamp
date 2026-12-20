@@ -62,7 +62,7 @@ try {
 try {
   console.log(checkSite("Paris")); //Paris
   console.log(checkSite("London")); //caught: London
-  console.log(checkSite("Paris"));
+  console.log(checkSite("Paris")); // never reached!
 } catch (err) {
   if (err instanceof SiteError) console.log("caught:", err.site);
 }

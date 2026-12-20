@@ -35,3 +35,5 @@ class AccessError extends Error {
 }
 const e = new Error("Comase un tarrado de mierda");
 console.log(e.name);
+console.log(e.name);
+console.log(e.name);
